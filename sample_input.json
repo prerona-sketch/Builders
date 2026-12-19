@@ -1,0 +1,21 @@
+{
+  "budget": 500000,
+  "budget_is_remaining": true,
+  "time": {"days": 3, "slots_per_day": 8},
+  "venues": [
+    {"id": "V1", "capacity": 120, "cost_per_slot": 1500, "closed_slots": []}
+  ],
+  "events": [
+    {"id": "E1", "name": "Robotics Workshop", "attendance": 200,
+     "priority": 4, "duration": 2, "min_staff": 4,
+     "base_cost": 5000, "speaker": null, "preferred_slot": 9}
+  ],
+  "volunteers": [
+    {"id": "A1", "available_slots": [0, 1, 2, 3], "max_hours": 8}
+  ],
+  "speakers": [
+    {"id": "S1", "unavailable_slots": []}
+  ],
+  "current_schedule": null,
+  "update": null
+}

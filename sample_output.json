@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "now": 8,
+  "events": [
+    {"id": "E1", "status": "SCHEDULED", "slot": 9, "venue": "V7",
+     "volunteers": ["A1", "A2", "A3", "A4"], "cost": 15600}
+  ],
+  "total_spend": 340200,
+  "remaining_funds": 9800,
+  "unassigned_volunteers": ["A40", "A41"],
+  "change_log": [
+    {"event": "E1", "action": "MOVED", "reason_code": "VENUE_CLOSED",
+     "reason": "V6 closed; V5 (120 seats) rejected, capacity 120 < 200",
+     "cost_delta": 600}
+  ]
+}

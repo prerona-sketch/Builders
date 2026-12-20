@@ -51,28 +51,27 @@ before it is returned. Change-log reasons are generated from solver reason codes
 
 ## Person 1: solver, fallback, adapter
 
-_Add entries here: model formulation, pre-filter rejection reasons, history freezing, stage ordering, stress tests._
+*Model formulation, pre-filter rejection reasons, history freezing, stage ordering and stress tests.*
 
-| # | Prompt | What the AI gave | What we checked or changed | Outcome |
+|#|Prompt|What the AI gave|What we checked or changed|Outcome|
 |---|---|---|---|---|
-| 1 | 
+|1|Does this project meet every requirement, and how many points would it get?|Reviewed 97 tests and the V1–V4 demo, identified possible gaps and estimated project readiness.|Re-ran tests and demos. Corrected two incorrectly identified gaps and found the actual missing backup-speaker support in the schema, adapter and validator.|Identified a genuine missing feature.|
+|2|Is there anything you can fix? Do it.|Added optional backup-speaker support, a `SPEAKER_SUBSTITUTED` reason and corresponding tests.|Fixed unnecessary backup selection, restricted backup candidates to unavailable-speaker windows and updated validator tests.|Speaker cancellation no longer loses events (27 → 30 running). 101 tests passed with zero validator errors.|
+|3|How do we increase completed events?|Identified budget-related cancellations and inconsistent priority conventions.|Tested an alternative budget interpretation without changing project files. Kept the original budget meaning and documented the assumption.|Priority convention fixed and documented.|
+|4|Do all the small possible changes and increase marks.|Suggested stricter priority weighting, timeout improvements and unused-volunteer reporting.|Tested the trade-off (25 vs 26 completed events), guarded timeout handling and retained the changes that were justified.|Improved priority handling and timeout safety. 101 tests passed.|
+|5|Compare all three versions and be honest.|Re-scored all three versions using corrected scoring.|Compared completed events, critical events, spending and idle volunteers instead of relying only on proxy scores.|Corrected the reported improvement to approximately 2 points instead of the inflated 6-point figure.|
 
-Does this project meet every requirement, and how many points would it get?|Reviewed 97 tests and the V1–V4 demo, identified possible gaps and estimated project readiness. |Re-ran tests and demos. Corrected two incorrectly identified gaps and found the actual missing backup-speaker support in the schema, adapter and validator. |Identified a genuine missing feature. |
-|Speaker cancellation no longer loses events (27 → 30 running). 101 tests passed with zero validator errors.|
-|How do we increase completed events?|Identified budget-related cancellations and inconsistent priority conventions.| Tested an alternative budget interpretation without changing project files. Kept the original budget meaning and documented the assumption.|
-Priority convention fixed and documented.|
-
-Is there anything you can fix? Do it.|Added optional backup-speaker support, a SPEAKER_SUBSTITUTED reason and corresponding tests.|Fixed unnecessary backup selection, restricted backup candidates to unavailable-speaker windows and updated validator tests.|
 ---
 
 ## Person 3: UI, change log, deployment
 
-_Add entries here: UI layout, change-log wording, impact display, deployment steps._
+*UI layout, custom-case interaction, change-log wording, impact display and deployment steps.*
 
-| # | Prompt | What the AI gave | What we checked or changed | Outcome |
+|#|Prompt|What the AI gave|What we checked or changed|Outcome|
 |---|---|---|---|---|
-| 1 |Judges run cases through the deployed app. Is our project ready? |Identified that the original page only replayed the demo and the README lacked input/output documentation. Added /case.html for custom JSON input, optimization, schedule, change log and validation. |Smoke-tested the page and API locally and added a test confirming that the page is served. |Judges can submit their own scenarios through the custom-case interface. Live verification pending. |
-|Help deploy the FastAPI project on Render.|Suggested deployment configuration and startup command.|Connected GitHub to Render. Fixed the initial Python 3.14 dependency issue by specifying Python 3.12.7 in .python-version.|Successfully deployed the application on Render.|
+|1|Judges run cases through the deployed app. Is our project ready?|Identified that the original page only replayed the demo and the README lacked input/output documentation. Added `/case.html` for custom JSON input, optimization, schedule, change log and validation.|Smoke-tested the page and API locally and added a test confirming that the page is served.|Judges can submit their own scenarios through the custom-case interface. Live verification pending.|
+|2|Help deploy the FastAPI project on Render.|Suggested deployment configuration and startup command.|Connected GitHub to Render. Fixed the initial Python 3.14 dependency issue by specifying Python 3.12.7 in `.python-version`.|Successfully deployed the application on Render.|
+|3|How should we verify the deployed application?|Suggested checking the live root page and API documentation.|Checked Render deployment logs and HTTP responses. The root endpoint returned HTTP 200 and application startup completed.|Render service is live. Custom-case page still needs live verification.|
 
 ---
 

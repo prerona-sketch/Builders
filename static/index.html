@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Festival Crisis Manager</title>
+<style>
+:root{color-scheme:dark;--r:26px;--gap:14px;--row:clamp(108px,16vw,130px)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:#0a3fd0;color:#fff;font:15px/1.35 -apple-system,"SF Pro Rounded","Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+#bg1,#bg2{position:fixed;inset:0;z-index:0}#bg1{background:radial-gradient(800px 600px at 50% 30%,#1456f0,#0a2fa8)}
+#bg2{background:radial-gradient(900px 700px at 50% 20%,#4fb8c8,#136b87 60%,#0b3f58);opacity:0;transition:opacity 2.2s;overflow:hidden}
+#bg2:after{content:"";position:absolute;left:-50%;right:-50%;bottom:-20%;height:120%;background-image:linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px);background-size:56px 56px;transform:perspective(520px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
+body.live #bg2{opacity:1}
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;transition:opacity .7s,visibility .7s}
+#intro.off{opacity:0;visibility:hidden}
+#intro .ghost{position:absolute;width:150px;height:150px;border-radius:32px;background:rgba(0,20,90,.35);transform:translate(70px,150px) rotate(-8deg)}
+#play[disabled]{opacity:.25;pointer-events:none}#play{background:none;border:0;cursor:pointer;opacity:.85;position:relative}#play:hover{opacity:1}
+#play:focus-visible,button:focus-visible,.dot:focus-visible,.t:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#intro p{position:absolute;bottom:14vh;margin:0;color:rgba(255,255,255,.75);font-size:14px}
+#stage{position:relative;z-index:2;perspective:1100px;padding:22px 0 70px;display:flex;flex-direction:column;align-items:center}
+.ttl{width:min(94vw,820px);margin:4px 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}.ttl b{font-size:22px;display:block}.ttl span{opacity:.8;font-size:13px}
+#deck{width:min(94vw,820px);display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:var(--row);gap:var(--gap);transform-style:preserve-3d;visibility:hidden;transition:transform .18s ease-out}
+#deck.go{visibility:visible}
+.t{--z:0px;position:relative;border-radius:var(--r);padding:12px 14px;overflow:hidden;transform:translate3d(0,0,var(--z));transition:transform .25s,box-shadow .25s;box-shadow:0 22px 34px -8px rgba(0,10,40,.55),0 4px 8px rgba(0,10,40,.3),inset 0 2px 1px rgba(255,255,255,.45)}
+.t:hover{transform:translate3d(0,0,calc(var(--z) + 36px));box-shadow:0 36px 48px -10px rgba(0,10,40,.6),inset 0 2px 1px rgba(255,255,255,.5)}
+.t[data-open],.t.ver,#tAudit{cursor:pointer}#tSim .row{flex-wrap:nowrap;align-items:center}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c1{grid-column:span 1}.r2{grid-row:span 2}
+.light{background:linear-gradient(160deg,#fff,#dfe3ea);color:#14202e}.dark{background:linear-gradient(160deg,#1b1e22,#050607);color:#fff}
+.black{background:linear-gradient(160deg,#17181a,#000);color:#fff}.blue{background:linear-gradient(160deg,#4aa0ff,#1456e8);color:#fff}
+.map{background:#eef0ea;color:#14202e;padding:0}
+@keyframes fly{from{transform:translate3d(var(--fx),var(--fy),var(--fz)) rotateX(60deg) rotateZ(var(--fr));opacity:0}}
+@keyframes cam{from{transform:rotateX(38deg) rotateZ(-10deg) translateY(140px) scale(.88)}}
+.go .t{animation:fly 1.15s cubic-bezier(.2,.85,.25,1) backwards;animation-delay:calc(var(--i)*110ms)}
+.go#deck{animation:cam 2.8s cubic-bezier(.2,.8,.2,1) backwards}
+.lbl{font-size:12px;opacity:.7}.big{font-size:clamp(24px,5vw,38px);font-weight:700;line-height:1.1;margin:2px 0}.sm{font-size:12px;opacity:.75}
+.spark{position:absolute;left:12px;right:12px;bottom:6px;width:calc(100% - 24px);height:46%}.spark polyline{fill:none;stroke:#37f06a;stroke-width:2.2;stroke-linejoin:round;filter:drop-shadow(0 0 4px #37f06a)}
+.spark .bg{stroke:#ff6b6b;stroke-width:1.3;stroke-dasharray:4 4;filter:none;opacity:.8}.spark circle{fill:#7dff9a;filter:drop-shadow(0 0 7px #37f06a);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{r:6.5}}
+.ico{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:700;margin:2px 0 4px}.okc{background:#25c25a;color:#fff}.badc{background:#e5484d;color:#fff}
+#tAudit,#tLog{text-align:center}#tAudit .sm,#tLog .sm{color:#14202e}
+.ver{display:grid;place-items:center;text-align:center;font-weight:700;font-size:22px}.ver small{display:block;font-weight:500;font-size:11px;opacity:.7}.ver.on{box-shadow:0 0 0 3px #37f06a,0 22px 34px -8px rgba(0,10,40,.55)}
+.mapsvg{width:100%;height:calc(100% - 38px);display:block}.scrub{position:absolute;left:14px;right:14px;bottom:8px;display:flex;gap:10px;align-items:center;font-size:12px;color:#14202e}
+input[type=range]{accent-color:#136b87;width:100%}.pin{animation:bob 1.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
+.calh{display:flex;justify-content:space-between;font-size:clamp(16px,3.4vw,24px);font-weight:600;margin-bottom:6px}.calh span:last-child{opacity:.8}
+.cal{display:grid;grid-template-columns:auto repeat(8,1fr);gap:clamp(3px,1vw,8px);align-items:center}.cal em{font-style:normal;font-size:11px;opacity:.6;padding-right:4px}
+.dot{aspect-ratio:1;border-radius:50%;border:0;color:#fff;font-size:clamp(8px,1.8vw,12px);cursor:pointer;background:#2a2b2e}.dot.gry{color:#8b8d92}.dot.grn{background:#4ad66d;color:#06240f;font-weight:700}.dot.red{background:#e5484d;font-weight:700}.dot.sel{box-shadow:0 0 0 2px #fff}
+.note{font-size:12px;opacity:.7;margin-top:6px}
+.compass{width:40px;height:40px;display:block;margin:0 auto 2px}.needle{transform-origin:26px 26px;transition:transform .8s cubic-bezier(.3,1.6,.5,1)}
+.btn{background:#fff;color:#0b3f58;border:0;border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}.btn.g{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+#sheet{position:fixed;inset:0;z-index:30;background:rgba(4,14,34,.72);backdrop-filter:blur(10px);display:none;place-items:center;padding:14px}#sheet.on{display:grid}
+.card{width:min(96vw,760px);max-height:92vh;overflow:auto;background:linear-gradient(160deg,#1b1e22,#07090b);border-radius:30px;padding:22px;box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 2px 1px rgba(255,255,255,.3);animation:pop .45s cubic-bezier(.2,1.2,.3,1)}
+@keyframes pop{from{transform:perspective(900px) rotateX(25deg) scale(.9);opacity:0}}
+.card h2{margin:16px 0 6px;font-size:17px}.card label{display:block;font-size:12px;opacity:.7;margin:10px 0 4px}
+select,input[type=text]{width:100%;background:#0e1114;border:1px solid #3a3d42;color:#fff;border-radius:12px;padding:9px;font:inherit}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;opacity:.6;font-weight:500}td,th{padding:7px 5px;border-bottom:1px solid #2a2d31;vertical-align:top}
+.tag{padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700}.Moved{background:#5a3f0c;color:#ffd27a}.Cancelled{background:#4a1616;color:#ff9b9b}.Reinstated{background:#12452b;color:#7be0a7}.Restaffed{background:#2b2f5a;color:#b9c0ff}.Substituted{background:#123a5a;color:#9ccff5}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111;border:1px solid #4a90ff;padding:10px 16px;border-radius:14px;display:none;max-width:90vw;z-index:40;font-size:13px}
+@media(prefers-reduced-motion:reduce){.go .t,.go#deck,.pin,.spark circle,.card{animation:none}#bg2{transition:none}}
+</style></head><body>
+<div id="bg1"></div><div id="bg2"></div>
+<div id="intro"><div class="ghost"></div><button id="play" aria-label="Start the festival dashboard"><svg width="84" height="84" viewBox="0 0 84 84"><path d="M28 14 L68 42 L28 70Z" fill="#fff" fill-opacity=".8" stroke="#fff" stroke-opacity=".8" stroke-width="10" stroke-linejoin="round"/></svg></button><p id="introMsg">Optimising the festival with CP-SAT…</p></div>
+<div id="stage"><div class="ttl"><b>Festival Crisis Manager</b><span id="sub">Move your pointer or tilt your phone to look around</span></div>
+<div id="deck">
+<div class="t dark c3" id="tSpend" style="--z:30px;--i:0"></div>
+<div class="t light" id="tAudit" style="--z:50px;--i:1" tabindex="0" role="button" aria-label="Audit result"></div>
+<div class="t map c4 r2" id="tMap" style="--z:10px;--i:2"></div>
+<div class="t blue" id="tVol" style="--z:40px;--i:3"></div>
+<div class="t black c3 r2" id="tCal" style="--z:20px;--i:4"></div>
+<div class="t light" id="tLog" data-open tabindex="0" role="button" aria-label="Open change log" style="--z:50px;--i:5"></div>
+<div id="vers" style="display:contents"></div>
+<div class="t dark c4" id="tSim" data-open tabindex="0" role="button" aria-label="Open crisis simulator" style="--z:30px;--i:12"></div>
+</div></div>
+<div id="sheet"><div class="card" role="dialog" aria-label="Crisis simulator and change log">
+<div class="row" style="justify-content:space-between"><b style="font-size:22px">Crisis simulator</b><button class="btn" id="close">Close</button></div>
+<label>Update happens after time unit <b id="tauV"></b></label><input type="range" id="tau" min="0" max="22" value="18">
+<label>Close venues</label><div class="row"><select id="cv1" style="flex:1"></select><select id="cv2" style="flex:1"></select></div>
+<label>Cancel speaker</label><select id="cs"></select>
+<label>Available budget: <b id="bV"></b></label><input type="range" id="bud" min="200000" max="500000" step="10000" value="350000">
+<div class="row" style="margin-top:14px"><button class="btn" id="apply">Apply update and re-optimise</button><button class="btn g" id="replay">Replay the 3 disruptions</button><button class="btn g" id="reset">Reset</button></div>
+<h2>Change log</h2><p id="impact" class="sm" style="margin:6px 0 10px"></p><div style="overflow-x:auto"><table id="logT"></table></div>
+<h2>Engine</h2><p class="note" id="engInfo"></p>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="fb" style="width:auto"> Use the greedy fallback planner instead of CP-SAT (next update)</label>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),fm=n=>(n<0?'−':'')+'₹'+Math.round(Math.abs(n)).toLocaleString('en-IN'),pad=n=>String(n).padStart(2,'0');
+const DAY=8,U=24,hr=s=>'Day '+(Math.floor(s/DAY)+1)+' '+(10+s%DAY)+':00',range=(a,b)=>Array.from({length:Math.max(0,b-a)},(_,i)=>a+i);
+let BASE,EV=[],VEN=[],UPD=[],VS=[],vi=0,K=9,built=false,busy=false,picked=false,closedAcc={},spkAcc={},cs=null,budgetNow=0,ready=false;
+const live=v=>v.A.filter(a=>a.status!=='cancelled'),usedVol=v=>{const s=new Set();live(v).forEach(a=>a.vol.forEach(x=>s.add(x.w)));return s};
+const sum=v=>({spend:v.R.total_spend,rem:v.R.remaining_funds,un:v.R.unassigned_volunteers.length,kept:live(v).length,done:v.A.filter(a=>a.status==='completed').length});
+const evAt=(v,k)=>live(v).filter(a=>a.s<=k&&k<a.s+EV[a.i].d);
+function fly(el,i){const r=(n)=>Math.round((Math.random()-.5)*n);el.style.setProperty('--fx',r(900)+'px');el.style.setProperty('--fy',(-300-Math.random()*500)+'px');el.style.setProperty('--fz',(-900-Math.random()*600)+'px');el.style.setProperty('--fr',r(120)+'deg');el.style.setProperty('--i',i)}
+async function call(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});if(!r.ok)throw new Error(path+' returned '+r.status+' '+(await r.text()).slice(0,160));return r}
+function toVersion(resp,label,short,prev,au,h,u){
+ const mv={};resp.change_log.forEach(c=>{if(c.action==='MOVED'||c.action==='RELOCATED')mv[c.event]=1});
+ const A=EV.map(e=>{const r=resp.events.find(x=>x.id===e.id);if(r.status==='CANCELLED')return{i:e.i,status:'cancelled',cost:0,vol:[]};
+  return{i:e.i,s:r.slot,v:VEN.findIndex(q=>q.id===r.venue),spk:e.spk,status:r.status==='COMPLETED'?'completed':mv[e.id]?'moved':'scheduled',cost:r.cost,vol:r.volunteers.map(w=>({w,role:'Staff'}))}});
+ const where=a=>a&&a.status!=='cancelled'?VEN[a.v].id+' @ '+hr(a.s):'—',nm={MOVED:'Moved',RELOCATED:'Moved',CANCELLED:'Cancelled',REINSTATED:'Reinstated',RESTAFFED:'Restaffed'};
+ const log=resp.change_log.map(c=>{const i=EV.findIndex(e=>e.id===c.event);return{id:c.event,action:nm[c.action],old:prev?where(prev.A[i]):'—',nw:where(A[i]),why:c.reason_code+': '+c.reason,delta:c.cost_delta}});
+ const cl=new Set([...Object.keys(closedAcc),...(u&&u.type==='venue_close'?u.venues:[])]);
+ return{label,short,tau:(u||prev)?resp.now:-1,budget:resp.usable_budget,A,log,closed:[...cl].map(id=>VEN.findIndex(q=>q.id===id)),R:resp,
+  audit:{pass:au.checks.filter(c=>c.passed).length,total:au.checks.length,bad:au.checks.filter(c=>!c.passed).map(c=>c.name)},
+  engine:h.get('x-engine'),secs:h.get('x-solve-seconds'),warn:h.get('x-solver-warnings')}}
+async function step(u,label,short){
+ busy=true;$('#sub').textContent='Optimising '+label+' …';
+ const req=JSON.parse(JSON.stringify(BASE));req.budget=budgetNow;req.current_schedule=cs;req.update=u;
+ req.venues.forEach(v=>v.closed_slots=closedAcc[v.id]||[]);req.speakers.forEach(s=>s.unavailable_slots=spkAcc[s.id]||[]);
+ try{const r=await call('/api/v1/optimize'+($('#fb').checked?'?force_fallback=true':''),req),resp=await r.json();
+  const au=await(await call('/api/v1/validate',{request:req,response:resp})).json();
+  VS.push(toVersion(resp,label,short,VS[VS.length-1],au,r.headers,u));
+  const dur=id=>EV.find(e=>e.id===id).d,slotOf=id=>resp.events.find(x=>x.id===id).slot;
+  if(u&&u.type==='venue_close')u.venues.forEach(id=>{const end=Math.max(u.at_slot,...resp.events.filter(e=>e.venue===id&&e.slot<=u.at_slot).map(e=>e.slot+dur(e.id)));closedAcc[id]=range(end,U)});
+  if(u&&u.type==='speaker_cancel'){const end=Math.max(u.at_slot,...EV.filter(e=>e.spk===u.speaker&&slotOf(e.id)!=null&&slotOf(e.id)<=u.at_slot).map(e=>slotOf(e.id)+e.d));spkAcc[u.speaker]=range(end,U)}
+  if(u&&u.type==='budget_change')budgetNow=u.new_budget;
+  cs=resp;if(!picked)vi=VS.length-1;render();return true}
+ catch(e){toast('Problem: '+e.message);$('#sub').textContent='Error: '+e.message;return false}
+ finally{busy=false}}
+const SHORT={speaker_cancel:'Speaker',venue_close:'Venues',budget_change:'Budget'},NAME={speaker_cancel:'speaker cancels',venue_close:'venues close',budget_change:'budget cut'};
+async function run(updates){for(const u of updates){if(!await step(u,'V'+VS.length+' '+NAME[u.type],SHORT[u.type]))return false}return true}
+async function boot(){
+ VS=[];$('#vers').innerHTML='';vi=0;cs=null;closedAcc={};spkAcc={};picked=false;built=false;
+ const d=await(await call('/api/v1/demo')).json();BASE=d.request;UPD=d.updates;budgetNow=BASE.budget;
+ EV=BASE.events.map((e,i)=>({i,id:e.id,name:e.name,att:e.attendance,d:e.duration,p:e.priority,m:e.min_staff,spk:e.speaker}));
+ VEN=BASE.venues.map(v=>({id:v.id,cap:v.capacity,rent:v.cost_per_slot}));ALL=BASE.speakers.map(s=>s.id);
+ opt('#cv1',VEN.map((x,j)=>[x.id,x.id+' ('+x.cap+' seats)']));opt('#cv2',VEN.map((x,j)=>[x.id,x.id+' ('+x.cap+' seats)']));opt('#cs',ALL.map(x=>[x,x]));
+ if(!await step(null,'V0 baseline','Initial'))return;
+ if(!ready){ready=true;$('#play').disabled=false;$('#introMsg').textContent='Tap play to open the festival'}
+ await run(UPD);toast('All three disruptions processed. Try the crisis simulator.')}
+let ALL=[];
+function render(){const v=VS[vi],p=VS[vi-1],s=sum(v),au=v.audit,ok=au.pass===au.total;
+ $('#sub').textContent=v.label+' · '+v.engine+' '+v.secs+'s · budget '+fm(v.budget)+(v.tau>=0?' · history locked up to slot '+v.tau:'');$('#engInfo').textContent='Latest solve: '+v.engine+' in '+v.secs+' s'+(v.warn?'. Notes: '+v.warn:'.');
+ const sp=VS.map(x=>sum(x).spend),n=Math.max(1,VS.length-1),X=i=>14+i*(272/n),Y=q=>64-q/520000*56;
+ $('#tSpend').innerHTML=`<div class="lbl">Total spend</div><div class="big">${fm(s.spend)}</div><div class="sm">Remaining ${fm(s.rem)}</div><svg class="spark" viewBox="0 0 300 70" preserveAspectRatio="none"><polyline class="bg" points="${VS.map((x,i)=>X(i)+','+Y(x.budget)).join(' ')}"/><polyline points="${sp.map((q,i)=>X(i)+','+Y(q)).join(' ')}"/><circle cx="${X(vi)}" cy="${Y(sp[vi])}" r="4.5"/></svg>`;
+ $('#tAudit').innerHTML=`<div class="ico ${ok?'okc':'badc'}">${ok?'✓':'!'}</div><div class="sm"><b>${au.pass}/${au.total}</b> ${ok?'verified':'failed'}</div>`;
+ const live_=live(v),mv=v.log.filter(l=>l.action==='Moved'),cn=v.log.filter(l=>l.action==='Cancelled').length;
+ let m='';VEN.forEach((x,j)=>{const c=j%5,r=Math.floor(j/5),X0=12+c*77,Y0=12+r*92,cl=v.closed.includes(j),e=evAt(v,K).find(a=>a.v===j),col=cl?'#f4cccc':e?{completed:'#6b7a72',scheduled:'#2a6fb0',moved:'#e0a030'}[e.status]:'#fbfbf6';
+  m+=`<rect x="${X0}" y="${Y0}" width="68" height="74" rx="11" fill="${col}" stroke="${cl?'#d64545':'#cfd3c8'}" stroke-width="1.5"/><text x="${X0+8}" y="${Y0+16}" font-size="10" fill="${e&&!cl?'#fff':'#5a6670'}">${x.id} · ${x.cap}</text>`+(cl?`<text x="${X0+34}" y="${Y0+46}" font-size="11" fill="#b32d2d" text-anchor="middle" font-weight="700">closed</text>`:e?`<text x="${X0+34}" y="${Y0+44}" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">${EV[e.i].id}</text><text x="${X0+34}" y="${Y0+60}" font-size="8.5" fill="#fff" text-anchor="middle">${EV[e.i].name.slice(0,13)}</text>`:'')});
+ if(mv.length){const a=v.A[EV.findIndex(e=>e.id===mv[0].id)],X0=12+(a.v%5)*77+34,Y0=12+Math.floor(a.v/5)*92;m+=`<g class="pin"><polygon points="${X0},${Y0-2} ${X0-9},${Y0-18} ${X0+9},${Y0-18}" fill="#13a7b8" stroke="#fff" stroke-width="2"/></g>`}
+ $('#tMap').innerHTML=`<svg class="mapsvg" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid meet"><rect width="400" height="190" fill="#eef0ea"/><rect y="86" width="400" height="6" fill="#dfe3dc"/><rect x="0" y="0" width="400" height="6" fill="#dfe3dc"/><rect y="178" width="400" height="12" fill="#cfe3d6"/>${m}</svg><div class="scrub"><span>${hr(K)}</span><input type="range" id="k" min="0" max="23" value="${K}" aria-label="Time unit"></div>`;
+ $('#k').oninput=e=>{K=+e.target.value;render()};
+ $('#tVol').innerHTML=`<div class="lbl">Volunteers</div><div class="big">${s.un}</div><div class="sm">with no upcoming duty (of ${BASE.volunteers.length})</div>`;
+ let c='';for(let d=0;d<3;d++){c+=`<em>Day ${d+1}</em>`;for(let u=d*8;u<d*8+8;u++){const k=evAt(v,u).length;c+=`<button class="dot ${u===v.tau?'red':k?'grn':'gry'} ${u===K?'sel':''}" data-k="${u}" aria-label="${hr(u)}, ${k} events">${10+u%8}</button>`}}
+ $('#tCal').innerHTML=`<div class="calh"><span>FESTIVAL</span><span>${s.kept} of ${EV.length} events</span></div><div class="cal">${c}</div><div class="note">Green: events running. Red: last locked time unit. Tap a time to see the map then.</div>`;
+ const rot=-35+cn*18;$('#tLog').innerHTML=`<svg class="compass" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="#fff" stroke="#c4c9d2" stroke-width="2"/><g class="needle" style="transform:rotate(${rot}deg)"><polygon points="26,6 31,26 21,26" fill="#d64545"/><polygon points="26,46 31,26 21,26" fill="#2a6fb0"/></g></svg><div class="sm"><b>${mv.length}</b> moved<br><b>${cn}</b> cut</div>`;
+ const vr=$('#vers');while(vr.children.length<VS.length){const i=vr.children.length,el=document.createElement('div');el.className='t light c1 ver';el.dataset.i=i;el.tabIndex=0;el.setAttribute('role','button');el.style.cssText='--z:'+(20+i*6)+'px';el.innerHTML='V'+i+'<small>'+VS[i].short+'</small>';fly(el,6+i);vr.appendChild(el)}
+ [...vr.children].forEach((el,i)=>el.classList.toggle('on',i===vi));
+ $('#tSim').innerHTML=`<div class="row" style="justify-content:space-between;height:100%"><div><div class="big" style="font-size:20px">Crisis simulator</div><div class="sm">Close venues, cancel a speaker, cut the budget</div></div><button class="btn" tabindex="-1">Open</button></div>`;
+ $('#logT').innerHTML='<tr><th>Event</th><th>Change</th><th>From</th><th>To</th><th>Reason</th><th>Cost</th></tr>'+(v.log.length?v.log.map(l=>`<tr><td>${l.id}</td><td><span class="tag ${l.action}">${l.action}</span></td><td>${l.old}</td><td>${l.nw}</td><td>${l.why}</td><td>${l.delta>0?'+':''}${fm(l.delta)}</td></tr>`).join(''):'<tr><td colspan="6" style="opacity:.6">No changes in this version.</td></tr>');
+ $('#impact').innerHTML=v.R.impact?'<b>Impact of this update.</b> '+v.R.impact.summary:'Baseline plan: nothing to compare with yet.';
+ built=true}
+
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',5200)};
+const opt=(id,arr)=>$(id).innerHTML='<option value="">None</option>'+arr.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
+$('#tau').oninput=()=>$('#tauV').textContent=$('#tau').value+' ('+hr(+$('#tau').value)+')';$('#bud').oninput=()=>$('#bV').textContent=fm($('#bud').value);$('#tau').oninput();$('#bud').oninput();
+const sheet=on=>$('#sheet').classList[on?'add':'remove']('on');
+document.addEventListener('click',e=>{const d=e.target.closest('[data-k]'),i=e.target.closest('[data-i]');
+ if(d){K=+d.dataset.k;render()}else if(i){vi=+i.dataset.i;picked=true;render()}else if(e.target.closest('[data-open]'))sheet(1);
+ else if(e.target.closest('#tAudit')&&VS.length){const a=VS[vi].audit;toast(a.pass===a.total?'validate.py: all '+a.total+' independent checks passed.':'Failed checks: '+a.bad.join(', '))}else if(e.target===$('#sheet'))sheet(0)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')sheet(0);if((e.key==='Enter'||e.key===' ')&&e.target.matches('.t[tabindex]')){e.preventDefault();e.target.click()}});
+$('#close').onclick=()=>sheet(0);
+$('#apply').onclick=async()=>{if(busy||!VS.length){toast('Still optimising, one moment.');return}
+ const t=Math.max(+$('#tau').value,VS[VS.length-1].R.now),c=[$('#cv1').value,$('#cv2').value].filter(Boolean),sp=$('#cs').value,b=+$('#bud').value,ups=[];
+ if(c.length)ups.push({at_slot:t,type:'venue_close',venues:[...new Set(c)]});if(sp)ups.push({at_slot:t,type:'speaker_cancel',speaker:sp});
+ if(b!==budgetNow)ups.push({at_slot:t,type:'budget_change',new_budget:b});
+ if(!ups.length){toast('Choose a venue to close, a speaker to cancel or a new budget.');return}
+ sheet(0);picked=false;await run(ups.map(u=>u));toast('Re-optimised: '+VS[vi].label)};
+$('#replay').onclick=()=>{if(busy)return;sheet(0);boot()};
+$('#reset').onclick=()=>{if(busy)return;sheet(0);boot().then(()=>{})};
+function start(){$('#intro').classList.add('off');document.body.classList.add('live');$('#deck').classList.add('go')}
+document.querySelectorAll('#deck>.t').forEach((el,i)=>fly(el,+el.style.getPropertyValue('--i')||i));
+$('#play').disabled=true;$('#play').onclick=start;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){const w=setInterval(()=>{if(ready){clearInterval(w);start()}},300)}
+const tilt=(x,y)=>{if(!$('#deck').classList.contains('go'))return;$('#deck').style.transform=`rotateX(${((.5-y)*9).toFixed(1)}deg) rotateY(${((x-.5)*12).toFixed(1)}deg)`};
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')tilt(e.clientX/innerWidth,e.clientY/innerHeight)});
+addEventListener('deviceorientation',e=>{if(e.gamma!=null)tilt(.5+Math.max(-30,Math.min(30,e.gamma))/80,.5-Math.max(-25,Math.min(25,e.beta-45))/80)});
+boot().catch(e=>{$('#introMsg').textContent='Could not reach the API: '+e.message});
+</script></body></html>

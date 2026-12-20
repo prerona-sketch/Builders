@@ -1,0 +1,76 @@
+# PROMPTS.md: how we used AI
+
+> Draft. The Person 2 entries describe the real iterations (paraphrased). Persons 1 and 3: add your own
+> prompts in the same format. Replace paraphrases with the exact text from your chat history if you can.
+
+## Ground rule
+
+AI helped us plan, review and write code and tests. **It never decides a schedule.** Every assignment comes
+from the deterministic CP-SAT solver (with a greedy fallback), and every plan is re-checked by `validate.py`
+before it is returned. Change-log reasons are generated from solver reason codes, not by a language model.
+
+## How to read each entry
+
+**Prompt** (what we asked) -> **What the AI gave** -> **What we checked or changed** -> **Outcome**
+
+---
+
+## Person 2: schema, validator, API contract, tests
+
+### 1. Understand the problem and our part
+- **Prompt:** Explain the Crisis Manager problem statement in plain terms, and what the validator person must build.
+- **AI gave:** A plain-language breakdown (feasible plan, ordered updates, frozen history, count-only-valid, explain changes) and a list of validator checks.
+- **We checked:** Each check against the problem statement wording ("count an event only if all its requirements are met").
+- **Outcome:** The list of nine check groups (time, events, venues, speakers, volunteers, money, updates, history, change log), each tagged with its source.
+
+### 2. Review a teammate's plan against our own
+- **Prompt:** Compare the team plan with our proposal and list mistakes and parts that are too hard for 48 hours.
+- **AI gave:** Inconsistencies (the demo example contradicted itself), the objective order (priority-weighted completions first, stability before cost), the validator must only check and never repair, and parts to drop (roles, skills, facilities, SQLite).
+- **We checked:** Each point against the problem statement before accepting it.
+- **Outcome:** In-memory Pydantic models plus JSON instead of an 11-table database, and the solver objective order changed.
+
+### 3. Schema edge cases, one decision at a time
+- **Prompt:** For each edge case, which behaviour is right? (empty `speakers` list, empty `available_slots`, `preferred_slot=None`, events crossing a day, NaN money, whitespace in IDs, irrelevant update fields, change-log rows for unknown events, `now` range.)
+- **AI gave:** A recommendation with a reason and a code snippet for each.
+- **We checked:** Each decision against the problem statement and ran bad inputs through the schema to see them rejected.
+- **Outcome:** The rules table in `README.md` (frozen means `slot <= now`, same-day events, empty-list meanings, cancelled events stay in the output).
+
+### 4. Validator design
+- **Prompt:** Write the validator checks group by group, with the keywords taken from `schemas.py` and the source of every rule.
+- **AI gave:** `check_time`, `check_events`, `check_venues`, `check_speakers`, `check_volunteers`, `check_money`, `check_updates`, `check_history`, `check_change_log`.
+- **We checked:** Ran the validator on valid files (all pass) and on files with one deliberately broken rule.
+- **Outcome:** `validate.py` and `test_validate.py` (one broken copy per rule).
+
+### 5. Integration review of the final project
+- **Prompt:** Check the final zip against the hackathon statement, requirement by requirement.
+- **AI gave:** A run of the full V1 to V4 demo plus findings: unassigned volunteers were 0 in every version, no impact summary per update, `output/` used an old format, and the schema rejected a valid request that listed a closed room.
+- **We checked:** Reproduced each finding before fixing it, then re-ran all tests.
+- **Outcome:** Unassigned volunteers now mean "no upcoming duty" (0, 4, 5, 13 across the versions), an `impact` summary on every update, regenerated `output/`, and the two over-strict schema checks removed.
+
+---
+
+## Person 1: solver, fallback, adapter
+
+_Add entries here: model formulation, pre-filter rejection reasons, history freezing, stage ordering, stress tests._
+
+| # | Prompt | What the AI gave | What we checked or changed | Outcome |
+|---|---|---|---|---|
+| 1 | | | | |
+
+---
+
+## Person 3: UI, change log, deployment
+
+_Add entries here: UI layout, change-log wording, impact display, deployment steps._
+
+| # | Prompt | What the AI gave | What we checked or changed | Outcome |
+|---|---|---|---|---|
+| 1 | | | | |
+
+---
+
+## What we did not delegate to AI
+
+- The final choice of every rule in the README rules table.
+- Verifying that each counted event satisfies every constraint (done by `validate.py`).
+- Running the tests and reading the results.

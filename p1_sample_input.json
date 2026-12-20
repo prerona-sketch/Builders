@@ -1,0 +1,1433 @@
+{
+ "name": "ResilientFest demo",
+ "time_units": 24,
+ "day_length": 8,
+ "budget": 500000,
+ "budget_mode": "total",
+ "cost_params": {
+  "volunteer_meal_cost_per_hour": 120,
+  "contingency_rate": 0.0
+ },
+ "events": [
+  {
+   "id": "E01",
+   "name": "Inauguration",
+   "attendees": 450,
+   "duration": 1,
+   "priority": 1,
+   "roles": {
+    "Technical": 1,
+    "Security": 1,
+    "Registration": 1,
+    "Logistics": 1
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S1",
+   "base_cost": 9000,
+   "per_attendee_cost": 16,
+   "speaker_options": [
+    "S1",
+    "S9"
+   ]
+  },
+  {
+   "id": "E02",
+   "name": "Battle of Bands",
+   "attendees": 320,
+   "duration": 2,
+   "priority": 4,
+   "roles": {
+    "Technical": 1,
+    "Security": 1,
+    "Registration": 2,
+    "Logistics": 1
+   },
+   "required_facilities": [
+    "stage"
+   ],
+   "speaker": "S2",
+   "base_cost": 7500,
+   "per_attendee_cost": 16
+  },
+  {
+   "id": "E03",
+   "name": "Hackathon Kickoff",
+   "attendees": 280,
+   "duration": 3,
+   "priority": 3,
+   "roles": {
+    "Technical": 2,
+    "Security": 1,
+    "Registration": 2,
+    "Logistics": 1
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S3",
+   "base_cost": 8000,
+   "per_attendee_cost": 16
+  },
+  {
+   "id": "E04",
+   "name": "AI & Robotics Workshop",
+   "attendees": 200,
+   "duration": 1,
+   "priority": 2,
+   "roles": {
+    "Technical": 2,
+    "Security": 1,
+    "Registration": 3,
+    "Logistics": 1
+   },
+   "required_facilities": [
+    "projector",
+    "computers"
+   ],
+   "speaker": "S4",
+   "base_cost": 8500,
+   "per_attendee_cost": 16,
+   "speaker_options": [
+    "S4",
+    "S9"
+   ]
+  },
+  {
+   "id": "E05",
+   "name": "Dance Showdown",
+   "attendees": 260,
+   "duration": 2,
+   "priority": 1,
+   "roles": {
+    "Technical": 1,
+    "Security": 1,
+    "Registration": 1,
+    "Logistics": 1
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S5",
+   "base_cost": 9000,
+   "per_attendee_cost": 16
+  },
+  {
+   "id": "E06",
+   "name": "Startup Pitch",
+   "attendees": 200,
+   "duration": 3,
+   "priority": 4,
+   "roles": {
+    "Technical": 1,
+    "Security": 1,
+    "Registration": 2,
+    "Logistics": 1
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S6",
+   "base_cost": 7500,
+   "per_attendee_cost": 16
+  },
+  {
+   "id": "E07",
+   "name": "Quiz League",
+   "attendees": 180,
+   "duration": 1,
+   "priority": 3,
+   "roles": {
+    "Technical": 2,
+    "Security": 1,
+    "Registration": 2
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S7",
+   "base_cost": 8000,
+   "per_attendee_cost": 16,
+   "speaker_options": [
+    "S7",
+    "S9"
+   ]
+  },
+  {
+   "id": "E08",
+   "name": "Photography Walk",
+   "attendees": 160,
+   "duration": 2,
+   "priority": 2,
+   "roles": {
+    "Technical": 2,
+    "Security": 1,
+    "Registration": 3
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S8",
+   "base_cost": 8500,
+   "per_attendee_cost": 16
+  },
+  {
+   "id": "E09",
+   "name": "Open Mic",
+   "attendees": 150,
+   "duration": 3,
+   "priority": 1,
+   "roles": {
+    "Technical": 1,
+    "Security": 1,
+    "Registration": 1
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S1",
+   "base_cost": 9000,
+   "per_attendee_cost": 16
+  },
+  {
+   "id": "E10",
+   "name": "Film Screening",
+   "attendees": 140,
+   "duration": 1,
+   "priority": 4,
+   "roles": {
+    "Technical": 1,
+    "Security": 1,
+    "Registration": 2
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S2",
+   "base_cost": 7500,
+   "per_attendee_cost": 16,
+   "speaker_options": [
+    "S2",
+    "S9"
+   ]
+  },
+  {
+   "id": "E11",
+   "name": "Robotics Arena",
+   "attendees": 120,
+   "duration": 2,
+   "priority": 3,
+   "roles": {
+    "Technical": 2,
+    "Security": 1,
+    "Registration": 2
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S3",
+   "base_cost": 8000,
+   "per_attendee_cost": 16
+  },
+  {
+   "id": "E12",
+   "name": "Debate Finals",
+   "attendees": 110,
+   "duration": 3,
+   "priority": 2,
+   "roles": {
+    "Technical": 2,
+    "Security": 1,
+    "Registration": 3
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S4",
+   "base_cost": 8500,
+   "per_attendee_cost": 16
+  },
+  {
+   "id": "E13",
+   "name": "Art Exhibition",
+   "attendees": 100,
+   "duration": 1,
+   "priority": 1,
+   "roles": {
+    "Technical": 1,
+    "Security": 1,
+    "Registration": 1
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S5",
+   "base_cost": 9000,
+   "per_attendee_cost": 16,
+   "speaker_options": [
+    "S5",
+    "S9"
+   ]
+  },
+  {
+   "id": "E14",
+   "name": "Gaming Tournament",
+   "attendees": 100,
+   "duration": 2,
+   "priority": 4,
+   "roles": {
+    "Technical": 1,
+    "Security": 1,
+    "Registration": 2
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S6",
+   "base_cost": 7500,
+   "per_attendee_cost": 16
+  },
+  {
+   "id": "E15",
+   "name": "Poetry Slam",
+   "attendees": 90,
+   "duration": 3,
+   "priority": 3,
+   "roles": {
+    "Technical": 2,
+    "Security": 1,
+    "Registration": 2
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S7",
+   "base_cost": 8000,
+   "per_attendee_cost": 16
+  },
+  {
+   "id": "E16",
+   "name": "Design Sprint",
+   "attendees": 80,
+   "duration": 1,
+   "priority": 2,
+   "roles": {
+    "Technical": 2,
+    "Security": 1,
+    "Registration": 3
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S8",
+   "base_cost": 8500,
+   "per_attendee_cost": 16,
+   "speaker_options": [
+    "S8",
+    "S9"
+   ]
+  },
+  {
+   "id": "E17",
+   "name": "Fashion Show",
+   "attendees": 80,
+   "duration": 2,
+   "priority": 1,
+   "roles": {
+    "Technical": 1,
+    "Security": 1,
+    "Registration": 1
+   },
+   "required_facilities": [
+    "stage"
+   ],
+   "speaker": "S1",
+   "base_cost": 9000,
+   "per_attendee_cost": 16
+  },
+  {
+   "id": "E18",
+   "name": "Science Expo",
+   "attendees": 70,
+   "duration": 3,
+   "priority": 4,
+   "roles": {
+    "Technical": 1,
+    "Security": 1,
+    "Registration": 2
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S2",
+   "base_cost": 7500,
+   "per_attendee_cost": 16
+  },
+  {
+   "id": "E19",
+   "name": "Cultural Night",
+   "attendees": 60,
+   "duration": 1,
+   "priority": 3,
+   "roles": {
+    "Technical": 2,
+    "Security": 1,
+    "Registration": 2
+   },
+   "required_facilities": [
+    "stage"
+   ],
+   "speaker": "S3",
+   "base_cost": 8000,
+   "per_attendee_cost": 16,
+   "speaker_options": [
+    "S3",
+    "S9"
+   ]
+  },
+  {
+   "id": "E20",
+   "name": "Coding Contest",
+   "attendees": 60,
+   "duration": 2,
+   "priority": 2,
+   "roles": {
+    "Technical": 2,
+    "Security": 1,
+    "Registration": 3
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S4",
+   "base_cost": 8500,
+   "per_attendee_cost": 16
+  },
+  {
+   "id": "E21",
+   "name": "Stand-up Comedy",
+   "attendees": 50,
+   "duration": 3,
+   "priority": 1,
+   "roles": {
+    "Technical": 1,
+    "Security": 1,
+    "Registration": 1
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S5",
+   "base_cost": 9000,
+   "per_attendee_cost": 16
+  },
+  {
+   "id": "E22",
+   "name": "Drama Night",
+   "attendees": 50,
+   "duration": 1,
+   "priority": 4,
+   "roles": {
+    "Technical": 1,
+    "Security": 1,
+    "Registration": 2
+   },
+   "required_facilities": [
+    "stage"
+   ],
+   "speaker": "S6",
+   "base_cost": 7500,
+   "per_attendee_cost": 16,
+   "speaker_options": [
+    "S6",
+    "S9"
+   ]
+  },
+  {
+   "id": "E23",
+   "name": "Career Panel",
+   "attendees": 45,
+   "duration": 2,
+   "priority": 3,
+   "roles": {
+    "Technical": 2,
+    "Security": 1,
+    "Registration": 2
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S7",
+   "base_cost": 8000,
+   "per_attendee_cost": 16
+  },
+  {
+   "id": "E24",
+   "name": "Cyber Workshop",
+   "attendees": 40,
+   "duration": 3,
+   "priority": 2,
+   "roles": {
+    "Technical": 2,
+    "Security": 1,
+    "Registration": 3
+   },
+   "required_facilities": [
+    "projector",
+    "computers"
+   ],
+   "speaker": "S8",
+   "base_cost": 8500,
+   "per_attendee_cost": 16
+  },
+  {
+   "id": "E25",
+   "name": "Food Fest Talk",
+   "attendees": 200,
+   "duration": 1,
+   "priority": 1,
+   "roles": {
+    "Technical": 1,
+    "Security": 1,
+    "Registration": 1,
+    "Logistics": 1
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S1",
+   "base_cost": 9000,
+   "per_attendee_cost": 16,
+   "speaker_options": [
+    "S1",
+    "S9"
+   ]
+  },
+  {
+   "id": "E26",
+   "name": "Alumni Meet",
+   "attendees": 120,
+   "duration": 2,
+   "priority": 4,
+   "roles": {
+    "Technical": 1,
+    "Security": 1,
+    "Registration": 2
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S2",
+   "base_cost": 7500,
+   "per_attendee_cost": 16
+  },
+  {
+   "id": "E27",
+   "name": "Drone Show",
+   "attendees": 90,
+   "duration": 3,
+   "priority": 3,
+   "roles": {
+    "Technical": 2,
+    "Security": 1,
+    "Registration": 2
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S3",
+   "base_cost": 8000,
+   "per_attendee_cost": 16
+  },
+  {
+   "id": "E28",
+   "name": "Music Jam",
+   "attendees": 300,
+   "duration": 1,
+   "priority": 2,
+   "roles": {
+    "Technical": 2,
+    "Security": 1,
+    "Registration": 3,
+    "Logistics": 1
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S4",
+   "base_cost": 8500,
+   "per_attendee_cost": 16,
+   "speaker_options": [
+    "S4",
+    "S9"
+   ]
+  },
+  {
+   "id": "E29",
+   "name": "Closing Gala",
+   "attendees": 150,
+   "duration": 2,
+   "priority": 1,
+   "roles": {
+    "Technical": 1,
+    "Security": 1,
+    "Registration": 1
+   },
+   "required_facilities": [
+    "stage"
+   ],
+   "speaker": "S5",
+   "base_cost": 9000,
+   "per_attendee_cost": 16
+  },
+  {
+   "id": "E30",
+   "name": "Sports Briefing",
+   "attendees": 100,
+   "duration": 3,
+   "priority": 4,
+   "roles": {
+    "Technical": 1,
+    "Security": 1,
+    "Registration": 2
+   },
+   "required_facilities": [
+    "mic"
+   ],
+   "speaker": "S6",
+   "base_cost": 7500,
+   "per_attendee_cost": 16
+  }
+ ],
+ "venues": [
+  {
+   "id": "V01",
+   "capacity": 500,
+   "rent_per_hour": 2500,
+   "facilities": [
+    "stage",
+    "mic",
+    "projector"
+   ]
+  },
+  {
+   "id": "V02",
+   "capacity": 350,
+   "rent_per_hour": 2200,
+   "facilities": [
+    "stage",
+    "mic",
+    "projector"
+   ]
+  },
+  {
+   "id": "V03",
+   "capacity": 300,
+   "rent_per_hour": 2000,
+   "facilities": [
+    "stage",
+    "mic",
+    "projector"
+   ]
+  },
+  {
+   "id": "V04",
+   "capacity": 220,
+   "rent_per_hour": 1800,
+   "facilities": [
+    "projector",
+    "computers",
+    "mic"
+   ]
+  },
+  {
+   "id": "V05",
+   "capacity": 200,
+   "rent_per_hour": 1600,
+   "facilities": [
+    "stage",
+    "projector",
+    "mic"
+   ]
+  },
+  {
+   "id": "V06",
+   "capacity": 150,
+   "rent_per_hour": 1300,
+   "facilities": [
+    "projector",
+    "computers",
+    "mic"
+   ]
+  },
+  {
+   "id": "V07",
+   "capacity": 120,
+   "rent_per_hour": 1100,
+   "facilities": [
+    "projector",
+    "computers",
+    "mic"
+   ]
+  },
+  {
+   "id": "V08",
+   "capacity": 100,
+   "rent_per_hour": 1000,
+   "facilities": [
+    "projector",
+    "mic"
+   ]
+  },
+  {
+   "id": "V09",
+   "capacity": 80,
+   "rent_per_hour": 900,
+   "facilities": [
+    "mic"
+   ]
+  },
+  {
+   "id": "V10",
+   "capacity": 60,
+   "rent_per_hour": 800,
+   "facilities": [
+    "mic"
+   ]
+  }
+ ],
+ "volunteers": [
+  {
+   "id": "W01",
+   "skills": [
+    "Technical",
+    "Registration"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W02",
+   "skills": [
+    "Registration",
+    "Security"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W03",
+   "skills": [
+    "Security"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W04",
+   "skills": [
+    "Logistics"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W05",
+   "skills": [
+    "Technical"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W06",
+   "skills": [
+    "Registration",
+    "Security"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W07",
+   "skills": [
+    "Security",
+    "Logistics"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W08",
+   "skills": [
+    "Logistics"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W09",
+   "skills": [
+    "Technical"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W10",
+   "skills": [
+    "Registration"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W11",
+   "skills": [
+    "Security",
+    "Logistics"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W12",
+   "skills": [
+    "Logistics",
+    "Technical"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W13",
+   "skills": [
+    "Technical"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W14",
+   "skills": [
+    "Registration"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W15",
+   "skills": [
+    "Security"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W16",
+   "skills": [
+    "Logistics",
+    "Technical"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W17",
+   "skills": [
+    "Technical",
+    "Registration"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W18",
+   "skills": [
+    "Registration"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W19",
+   "skills": [
+    "Security"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W20",
+   "skills": [
+    "Logistics"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W21",
+   "skills": [
+    "Technical",
+    "Registration"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W22",
+   "skills": [
+    "Registration",
+    "Security"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W23",
+   "skills": [
+    "Security"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W24",
+   "skills": [
+    "Logistics"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W25",
+   "skills": [
+    "Technical"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W26",
+   "skills": [
+    "Registration",
+    "Security"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W27",
+   "skills": [
+    "Security",
+    "Logistics"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W28",
+   "skills": [
+    "Logistics"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W29",
+   "skills": [
+    "Technical"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W30",
+   "skills": [
+    "Registration"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W31",
+   "skills": [
+    "Security",
+    "Logistics"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W32",
+   "skills": [
+    "Logistics",
+    "Technical"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W33",
+   "skills": [
+    "Technical"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W34",
+   "skills": [
+    "Registration"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W35",
+   "skills": [
+    "Security"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W36",
+   "skills": [
+    "Logistics",
+    "Technical"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W37",
+   "skills": [
+    "Technical",
+    "Registration"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W38",
+   "skills": [
+    "Registration"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W39",
+   "skills": [
+    "Security"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W40",
+   "skills": [
+    "Logistics"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "W41",
+   "skills": [
+    "Technical",
+    "Registration"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     16
+    ]
+   ]
+  },
+  {
+   "id": "W42",
+   "skills": [
+    "Registration",
+    "Security"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     16
+    ]
+   ]
+  },
+  {
+   "id": "W43",
+   "skills": [
+    "Security"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     16
+    ]
+   ]
+  },
+  {
+   "id": "W44",
+   "skills": [
+    "Logistics"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     16
+    ]
+   ]
+  },
+  {
+   "id": "W45",
+   "skills": [
+    "Technical"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     16
+    ]
+   ]
+  },
+  {
+   "id": "W46",
+   "skills": [
+    "Registration",
+    "Security"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     16
+    ]
+   ]
+  },
+  {
+   "id": "W47",
+   "skills": [
+    "Security",
+    "Logistics"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     16
+    ]
+   ]
+  },
+  {
+   "id": "W48",
+   "skills": [
+    "Logistics"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     16
+    ]
+   ]
+  },
+  {
+   "id": "W49",
+   "skills": [
+    "Technical"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     16
+    ]
+   ]
+  },
+  {
+   "id": "W50",
+   "skills": [
+    "Registration"
+   ],
+   "max_hours": 8,
+   "available_windows": [
+    [
+     0,
+     16
+    ]
+   ]
+  }
+ ],
+ "speakers": [
+  {
+   "id": "S1",
+   "unavailable_units": []
+  },
+  {
+   "id": "S2",
+   "unavailable_units": []
+  },
+  {
+   "id": "S3",
+   "unavailable_units": []
+  },
+  {
+   "id": "S4",
+   "unavailable_units": []
+  },
+  {
+   "id": "S5",
+   "unavailable_units": []
+  },
+  {
+   "id": "S6",
+   "unavailable_units": []
+  },
+  {
+   "id": "S7",
+   "unavailable_units": []
+  },
+  {
+   "id": "S8",
+   "unavailable_units": []
+  },
+  {
+   "id": "S9",
+   "unavailable_units": []
+  }
+ ],
+ "updates": [
+  {
+   "id": "U1",
+   "type": "speaker_cancellation",
+   "speaker": "S3",
+   "effective_time": 5
+  },
+  {
+   "id": "U2",
+   "type": "venue_closure",
+   "venues": [
+    "V05",
+    "V03"
+   ],
+   "effective_time": 9
+  },
+  {
+   "id": "U3",
+   "type": "sponsor_withdrawal",
+   "budget_reduction_pct": 30,
+   "effective_time": 12
+  }
+ ]
+}

@@ -1,0 +1,2566 @@
+{
+  "budget": 500000.0,
+  "budget_is_remaining": false,
+  "time": {
+    "days": 3,
+    "slots_per_day": 8
+  },
+  "venues": [
+    {
+      "id": "V01",
+      "capacity": 500,
+      "cost_per_slot": 2500.0,
+      "closed_slots": [],
+      "facilities": []
+    },
+    {
+      "id": "V02",
+      "capacity": 350,
+      "cost_per_slot": 2200.0,
+      "closed_slots": [],
+      "facilities": []
+    },
+    {
+      "id": "V03",
+      "capacity": 300,
+      "cost_per_slot": 2000.0,
+      "closed_slots": [],
+      "facilities": []
+    },
+    {
+      "id": "V04",
+      "capacity": 220,
+      "cost_per_slot": 1800.0,
+      "closed_slots": [],
+      "facilities": []
+    },
+    {
+      "id": "V05",
+      "capacity": 200,
+      "cost_per_slot": 1600.0,
+      "closed_slots": [],
+      "facilities": []
+    },
+    {
+      "id": "V06",
+      "capacity": 150,
+      "cost_per_slot": 1300.0,
+      "closed_slots": [],
+      "facilities": []
+    },
+    {
+      "id": "V07",
+      "capacity": 120,
+      "cost_per_slot": 1100.0,
+      "closed_slots": [],
+      "facilities": []
+    },
+    {
+      "id": "V08",
+      "capacity": 100,
+      "cost_per_slot": 1000.0,
+      "closed_slots": [],
+      "facilities": []
+    },
+    {
+      "id": "V09",
+      "capacity": 80,
+      "cost_per_slot": 900.0,
+      "closed_slots": [],
+      "facilities": []
+    },
+    {
+      "id": "V10",
+      "capacity": 60,
+      "cost_per_slot": 800.0,
+      "closed_slots": [],
+      "facilities": []
+    }
+  ],
+  "events": [
+    {
+      "id": "E01",
+      "name": "Inauguration",
+      "attendance": 450,
+      "priority": 1,
+      "duration": 1,
+      "min_staff": 3,
+      "base_cost": 15200.0,
+      "speaker": "S1",
+      "backup_speakers": [
+        "S5"
+      ],
+      "preferred_slot": 0,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E02",
+      "name": "Battle of Bands",
+      "attendance": 320,
+      "priority": 4,
+      "duration": 2,
+      "min_staff": 4,
+      "base_cost": 11620.0,
+      "speaker": "S2",
+      "backup_speakers": [
+        "S6"
+      ],
+      "preferred_slot": 5,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E03",
+      "name": "Hackathon Kickoff",
+      "attendance": 280,
+      "priority": 3,
+      "duration": 3,
+      "min_staff": 5,
+      "base_cost": 11480.0,
+      "speaker": "S3",
+      "backup_speakers": [
+        "S7"
+      ],
+      "preferred_slot": 10,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E04",
+      "name": "AI & Robotics Workshop",
+      "attendance": 200,
+      "priority": 2,
+      "duration": 1,
+      "min_staff": 6,
+      "base_cost": 10700.0,
+      "speaker": "S4",
+      "backup_speakers": [
+        "S8"
+      ],
+      "preferred_slot": 15,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E05",
+      "name": "Dance Showdown",
+      "attendance": 260,
+      "priority": 1,
+      "duration": 2,
+      "min_staff": 3,
+      "base_cost": 12160.0,
+      "speaker": "S5",
+      "backup_speakers": [
+        "S1"
+      ],
+      "preferred_slot": 20,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E06",
+      "name": "Startup Pitch",
+      "attendance": 200,
+      "priority": 4,
+      "duration": 3,
+      "min_staff": 4,
+      "base_cost": 9700.0,
+      "speaker": "S6",
+      "backup_speakers": [
+        "S2"
+      ],
+      "preferred_slot": 1,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E07",
+      "name": "Quiz League",
+      "attendance": 180,
+      "priority": 3,
+      "duration": 1,
+      "min_staff": 5,
+      "base_cost": 9880.0,
+      "speaker": "S7",
+      "backup_speakers": [
+        "S3"
+      ],
+      "preferred_slot": 6,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E08",
+      "name": "Photography Walk",
+      "attendance": 160,
+      "priority": 2,
+      "duration": 2,
+      "min_staff": 6,
+      "base_cost": 10060.0,
+      "speaker": "S8",
+      "backup_speakers": [
+        "S4"
+      ],
+      "preferred_slot": 11,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E09",
+      "name": "Open Mic",
+      "attendance": 150,
+      "priority": 1,
+      "duration": 3,
+      "min_staff": 3,
+      "base_cost": 10400.0,
+      "speaker": "S1",
+      "backup_speakers": [
+        "S5"
+      ],
+      "preferred_slot": 16,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E10",
+      "name": "Film Screening",
+      "attendance": 140,
+      "priority": 4,
+      "duration": 1,
+      "min_staff": 4,
+      "base_cost": 8740.0,
+      "speaker": "S2",
+      "backup_speakers": [
+        "S6"
+      ],
+      "preferred_slot": 21,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E11",
+      "name": "Robotics Arena",
+      "attendance": 120,
+      "priority": 3,
+      "duration": 2,
+      "min_staff": 5,
+      "base_cost": 8920.0,
+      "speaker": "S3",
+      "backup_speakers": [
+        "S7"
+      ],
+      "preferred_slot": 2,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E12",
+      "name": "Debate Finals",
+      "attendance": 110,
+      "priority": 2,
+      "duration": 3,
+      "min_staff": 6,
+      "base_cost": 9260.0,
+      "speaker": "S4",
+      "backup_speakers": [
+        "S8"
+      ],
+      "preferred_slot": 5,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E13",
+      "name": "Art Exhibition",
+      "attendance": 100,
+      "priority": 1,
+      "duration": 1,
+      "min_staff": 3,
+      "base_cost": 9600.0,
+      "speaker": "S5",
+      "backup_speakers": [
+        "S1"
+      ],
+      "preferred_slot": 12,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E14",
+      "name": "Gaming Tournament",
+      "attendance": 100,
+      "priority": 4,
+      "duration": 2,
+      "min_staff": 4,
+      "base_cost": 8100.0,
+      "speaker": "S6",
+      "backup_speakers": [
+        "S2"
+      ],
+      "preferred_slot": 17,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E15",
+      "name": "Poetry Slam",
+      "attendance": 90,
+      "priority": 3,
+      "duration": 3,
+      "min_staff": 5,
+      "base_cost": 8440.0,
+      "speaker": "S7",
+      "backup_speakers": [
+        "S3"
+      ],
+      "preferred_slot": 21,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E16",
+      "name": "Design Sprint",
+      "attendance": 80,
+      "priority": 2,
+      "duration": 1,
+      "min_staff": 6,
+      "base_cost": 8780.0,
+      "speaker": "S8",
+      "backup_speakers": [
+        "S4"
+      ],
+      "preferred_slot": 3,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E17",
+      "name": "Fashion Show",
+      "attendance": 80,
+      "priority": 1,
+      "duration": 2,
+      "min_staff": 3,
+      "base_cost": 9280.0,
+      "speaker": "S1",
+      "backup_speakers": [
+        "S5"
+      ],
+      "preferred_slot": 8,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E18",
+      "name": "Science Expo",
+      "attendance": 70,
+      "priority": 4,
+      "duration": 3,
+      "min_staff": 4,
+      "base_cost": 7620.0,
+      "speaker": "S2",
+      "backup_speakers": [
+        "S6"
+      ],
+      "preferred_slot": 13,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E19",
+      "name": "Cultural Night",
+      "attendance": 60,
+      "priority": 3,
+      "duration": 1,
+      "min_staff": 5,
+      "base_cost": 7960.0,
+      "speaker": "S3",
+      "backup_speakers": [
+        "S7"
+      ],
+      "preferred_slot": 18,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E20",
+      "name": "Coding Contest",
+      "attendance": 60,
+      "priority": 2,
+      "duration": 2,
+      "min_staff": 6,
+      "base_cost": 8460.0,
+      "speaker": "S4",
+      "backup_speakers": [
+        "S8"
+      ],
+      "preferred_slot": 22,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E21",
+      "name": "Stand-up Comedy",
+      "attendance": 50,
+      "priority": 1,
+      "duration": 3,
+      "min_staff": 3,
+      "base_cost": 8800.0,
+      "speaker": "S5",
+      "backup_speakers": [
+        "S1"
+      ],
+      "preferred_slot": 4,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E22",
+      "name": "Drama Night",
+      "attendance": 50,
+      "priority": 4,
+      "duration": 1,
+      "min_staff": 4,
+      "base_cost": 7300.0,
+      "speaker": "S6",
+      "backup_speakers": [
+        "S2"
+      ],
+      "preferred_slot": 9,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E23",
+      "name": "Career Panel",
+      "attendance": 45,
+      "priority": 3,
+      "duration": 2,
+      "min_staff": 5,
+      "base_cost": 7720.0,
+      "speaker": "S7",
+      "backup_speakers": [
+        "S3"
+      ],
+      "preferred_slot": 14,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E24",
+      "name": "Cyber Workshop",
+      "attendance": 40,
+      "priority": 2,
+      "duration": 3,
+      "min_staff": 6,
+      "base_cost": 8140.0,
+      "speaker": "S8",
+      "backup_speakers": [
+        "S4"
+      ],
+      "preferred_slot": 19,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E25",
+      "name": "Food Fest Talk",
+      "attendance": 200,
+      "priority": 1,
+      "duration": 1,
+      "min_staff": 3,
+      "base_cost": 11200.0,
+      "speaker": "S1",
+      "backup_speakers": [
+        "S5"
+      ],
+      "preferred_slot": 0,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E26",
+      "name": "Alumni Meet",
+      "attendance": 120,
+      "priority": 4,
+      "duration": 2,
+      "min_staff": 4,
+      "base_cost": 8420.0,
+      "speaker": "S2",
+      "backup_speakers": [
+        "S6"
+      ],
+      "preferred_slot": 5,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E27",
+      "name": "Drone Show",
+      "attendance": 90,
+      "priority": 3,
+      "duration": 3,
+      "min_staff": 5,
+      "base_cost": 8440.0,
+      "speaker": "S3",
+      "backup_speakers": [
+        "S7"
+      ],
+      "preferred_slot": 10,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E28",
+      "name": "Music Jam",
+      "attendance": 300,
+      "priority": 2,
+      "duration": 1,
+      "min_staff": 6,
+      "base_cost": 12300.0,
+      "speaker": "S4",
+      "backup_speakers": [
+        "S8"
+      ],
+      "preferred_slot": 15,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E29",
+      "name": "Closing Gala",
+      "attendance": 150,
+      "priority": 1,
+      "duration": 2,
+      "min_staff": 3,
+      "base_cost": 10400.0,
+      "speaker": "S5",
+      "backup_speakers": [
+        "S1"
+      ],
+      "preferred_slot": 20,
+      "roles": {},
+      "required_facilities": []
+    },
+    {
+      "id": "E30",
+      "name": "Sports Briefing",
+      "attendance": 100,
+      "priority": 4,
+      "duration": 3,
+      "min_staff": 4,
+      "base_cost": 8100.0,
+      "speaker": "S6",
+      "backup_speakers": [
+        "S2"
+      ],
+      "preferred_slot": 1,
+      "roles": {},
+      "required_facilities": []
+    }
+  ],
+  "volunteers": [
+    {
+      "id": "W01",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W02",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W03",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W04",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W05",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W06",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W07",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W08",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W09",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W10",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W11",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W12",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W13",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W14",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W15",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W16",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W17",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W18",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W19",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W20",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W21",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W22",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W23",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W24",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W25",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W26",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W27",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W28",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W29",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W30",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W31",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W32",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W33",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W34",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W35",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W36",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W37",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W38",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W39",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W40",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W41",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W42",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W43",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W44",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W45",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W46",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W47",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W48",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W49",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "max_hours": 8,
+      "skills": []
+    },
+    {
+      "id": "W50",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "max_hours": 8,
+      "skills": []
+    }
+  ],
+  "speakers": [
+    {
+      "id": "S1",
+      "unavailable_slots": []
+    },
+    {
+      "id": "S2",
+      "unavailable_slots": []
+    },
+    {
+      "id": "S3",
+      "unavailable_slots": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "id": "S4",
+      "unavailable_slots": []
+    },
+    {
+      "id": "S5",
+      "unavailable_slots": []
+    },
+    {
+      "id": "S6",
+      "unavailable_slots": []
+    },
+    {
+      "id": "S7",
+      "unavailable_slots": []
+    },
+    {
+      "id": "S8",
+      "unavailable_slots": []
+    }
+  ],
+  "current_schedule": {
+    "version": 2,
+    "now": 5,
+    "usable_budget": 500000.0,
+    "events": [
+      {
+        "id": "E01",
+        "status": "SCHEDULED",
+        "slot": 14,
+        "venue": "V01",
+        "volunteers": [
+          "W36",
+          "W39",
+          "W40"
+        ],
+        "cost": 18300.0
+      },
+      {
+        "id": "E02",
+        "status": "COMPLETED",
+        "slot": 5,
+        "venue": "V02",
+        "volunteers": [
+          "W42",
+          "W43",
+          "W44",
+          "W45"
+        ],
+        "cost": 17620.0
+      },
+      {
+        "id": "E03",
+        "status": "SCHEDULED",
+        "slot": 10,
+        "venue": "V03",
+        "volunteers": [
+          "W41",
+          "W42",
+          "W43",
+          "W44",
+          "W45"
+        ],
+        "cost": 20480.0,
+        "speaker": "S7"
+      },
+      {
+        "id": "E04",
+        "status": "SCHEDULED",
+        "slot": 15,
+        "venue": "V05",
+        "volunteers": [
+          "W31",
+          "W32",
+          "W36",
+          "W37",
+          "W38",
+          "W39"
+        ],
+        "cost": 13500.0
+      },
+      {
+        "id": "E05",
+        "status": "SCHEDULED",
+        "slot": 20,
+        "venue": "V03",
+        "volunteers": [
+          "W36",
+          "W39",
+          "W40"
+        ],
+        "cost": 17360.0
+      },
+      {
+        "id": "E06",
+        "status": "COMPLETED",
+        "slot": 1,
+        "venue": "V05",
+        "volunteers": [
+          "W37",
+          "W38",
+          "W40",
+          "W41"
+        ],
+        "cost": 16900.0
+      },
+      {
+        "id": "E07",
+        "status": "SCHEDULED",
+        "slot": 6,
+        "venue": "V05",
+        "volunteers": [
+          "W25",
+          "W26",
+          "W33",
+          "W34",
+          "W35"
+        ],
+        "cost": 12480.0
+      },
+      {
+        "id": "E08",
+        "status": "SCHEDULED",
+        "slot": 11,
+        "venue": "V05",
+        "volunteers": [
+          "W34",
+          "W35",
+          "W36",
+          "W37",
+          "W38",
+          "W39"
+        ],
+        "cost": 15660.0
+      },
+      {
+        "id": "E09",
+        "status": "SCHEDULED",
+        "slot": 16,
+        "venue": "V06",
+        "volunteers": [
+          "W33",
+          "W34",
+          "W35"
+        ],
+        "cost": 16100.0
+      },
+      {
+        "id": "E10",
+        "status": "SCHEDULED",
+        "slot": 21,
+        "venue": "V06",
+        "volunteers": [
+          "W27",
+          "W28",
+          "W29",
+          "W30"
+        ],
+        "cost": 10840.0
+      },
+      {
+        "id": "E11",
+        "status": "COMPLETED",
+        "slot": 2,
+        "venue": "V07",
+        "volunteers": [
+          "W29",
+          "W30",
+          "W31",
+          "W32",
+          "W33"
+        ],
+        "cost": 13120.0
+      },
+      {
+        "id": "E12",
+        "status": "COMPLETED",
+        "slot": 5,
+        "venue": "V07",
+        "volunteers": [
+          "W27",
+          "W28",
+          "W29",
+          "W30",
+          "W31",
+          "W32"
+        ],
+        "cost": 16160.0
+      },
+      {
+        "id": "E13",
+        "status": "SCHEDULED",
+        "slot": 12,
+        "venue": "V08",
+        "volunteers": [
+          "W22",
+          "W23",
+          "W24"
+        ],
+        "cost": 11200.0
+      },
+      {
+        "id": "E14",
+        "status": "SCHEDULED",
+        "slot": 17,
+        "venue": "V08",
+        "volunteers": [
+          "W25",
+          "W26",
+          "W27",
+          "W28"
+        ],
+        "cost": 11700.0
+      },
+      {
+        "id": "E15",
+        "status": "SCHEDULED",
+        "slot": 21,
+        "venue": "V08",
+        "volunteers": [
+          "W22",
+          "W23",
+          "W24",
+          "W25",
+          "W26"
+        ],
+        "cost": 14440.0
+      },
+      {
+        "id": "E16",
+        "status": "COMPLETED",
+        "slot": 3,
+        "venue": "V09",
+        "volunteers": [
+          "W16",
+          "W17",
+          "W18",
+          "W19",
+          "W20",
+          "W21"
+        ],
+        "cost": 10880.0
+      },
+      {
+        "id": "E17",
+        "status": "SCHEDULED",
+        "slot": 8,
+        "venue": "V09",
+        "volunteers": [
+          "W22",
+          "W23",
+          "W24"
+        ],
+        "cost": 12280.0
+      },
+      {
+        "id": "E18",
+        "status": "SCHEDULED",
+        "slot": 13,
+        "venue": "V09",
+        "volunteers": [
+          "W18",
+          "W19",
+          "W20",
+          "W21"
+        ],
+        "cost": 12720.0
+      },
+      {
+        "id": "E19",
+        "status": "SCHEDULED",
+        "slot": 18,
+        "venue": "V10",
+        "volunteers": [
+          "W08",
+          "W09",
+          "W12",
+          "W13",
+          "W14"
+        ],
+        "cost": 9760.0,
+        "speaker": "S7"
+      },
+      {
+        "id": "E20",
+        "status": "SCHEDULED",
+        "slot": 22,
+        "venue": "V10",
+        "volunteers": [
+          "W16",
+          "W17",
+          "W18",
+          "W19",
+          "W20",
+          "W21"
+        ],
+        "cost": 12460.0
+      },
+      {
+        "id": "E21",
+        "status": "COMPLETED",
+        "slot": 4,
+        "venue": "V10",
+        "volunteers": [
+          "W15",
+          "W16",
+          "W17"
+        ],
+        "cost": 13000.0
+      },
+      {
+        "id": "E22",
+        "status": "SCHEDULED",
+        "slot": 9,
+        "venue": "V10",
+        "volunteers": [
+          "W07",
+          "W08",
+          "W09",
+          "W11"
+        ],
+        "cost": 8900.0
+      },
+      {
+        "id": "E23",
+        "status": "SCHEDULED",
+        "slot": 16,
+        "venue": "V10",
+        "volunteers": [
+          "W10",
+          "W11",
+          "W12",
+          "W13",
+          "W14"
+        ],
+        "cost": 11320.0
+      },
+      {
+        "id": "E24",
+        "status": "SCHEDULED",
+        "slot": 19,
+        "venue": "V10",
+        "volunteers": [
+          "W10",
+          "W11",
+          "W12",
+          "W13",
+          "W14",
+          "W15"
+        ],
+        "cost": 14140.0
+      },
+      {
+        "id": "E25",
+        "status": "COMPLETED",
+        "slot": 0,
+        "venue": "V05",
+        "volunteers": [
+          "W08",
+          "W09",
+          "W10"
+        ],
+        "cost": 13400.0
+      },
+      {
+        "id": "E26",
+        "status": "COMPLETED",
+        "slot": 0,
+        "venue": "V07",
+        "volunteers": [
+          "W04",
+          "W05",
+          "W06",
+          "W07"
+        ],
+        "cost": 12220.0
+      },
+      {
+        "id": "E27",
+        "status": "SCHEDULED",
+        "slot": 13,
+        "venue": "V08",
+        "volunteers": [
+          "W05",
+          "W06",
+          "W07",
+          "W08",
+          "W09"
+        ],
+        "cost": 14440.0,
+        "speaker": "S7"
+      },
+      {
+        "id": "E28",
+        "status": "SCHEDULED",
+        "slot": 8,
+        "venue": "V03",
+        "volunteers": [
+          "W01",
+          "W02",
+          "W03",
+          "W04",
+          "W05",
+          "W06"
+        ],
+        "cost": 15500.0
+      },
+      {
+        "id": "E29",
+        "status": "COMPLETED",
+        "slot": 0,
+        "venue": "V06",
+        "volunteers": [
+          "W01",
+          "W02",
+          "W03"
+        ],
+        "cost": 14200.0
+      },
+      {
+        "id": "E30",
+        "status": "COMPLETED",
+        "slot": 5,
+        "venue": "V08",
+        "volunteers": [
+          "W01",
+          "W02",
+          "W03",
+          "W04"
+        ],
+        "cost": 13500.0
+      }
+    ],
+    "total_spend": 414580.0,
+    "remaining_funds": 85420.0,
+    "unassigned_volunteers": [
+      "W46",
+      "W47",
+      "W48",
+      "W49",
+      "W50"
+    ],
+    "change_log": [
+      {
+        "event": "E03",
+        "action": "RESTAFFED",
+        "reason_code": "SPEAKER_SUBSTITUTED",
+        "reason": "speaker S3 cancelled; backup speaker S7 takes over in the same slot and venue",
+        "cost_delta": 0.0
+      },
+      {
+        "event": "E19",
+        "action": "RESTAFFED",
+        "reason_code": "SPEAKER_SUBSTITUTED",
+        "reason": "speaker S3 cancelled; backup speaker S7 takes over in the same slot and venue",
+        "cost_delta": 0.0
+      },
+      {
+        "event": "E23",
+        "action": "MOVED",
+        "reason_code": "REOPTIMISED",
+        "reason": "rescheduled to make room for higher-priority events (was V10 slot 14)",
+        "cost_delta": 0.0
+      },
+      {
+        "event": "E27",
+        "action": "RESTAFFED",
+        "reason_code": "SPEAKER_SUBSTITUTED",
+        "reason": "speaker S3 cancelled; backup speaker S7 takes over in the same slot and venue",
+        "cost_delta": 0.0
+      }
+    ],
+    "impact": {
+      "update": "Speaker cancellation",
+      "moved": 1,
+      "cancelled": 0,
+      "reinstated": 0,
+      "restaffed": 3,
+      "spend_before": 414580.0,
+      "spend_after": 414580.0,
+      "spend_change": 0.0,
+      "events_running_before": 30,
+      "events_running_after": 30,
+      "unassigned_before": 5,
+      "unassigned_after": 5,
+      "volunteers_never_used": 5,
+      "summary": "Speaker cancellation: 1 moved, 0 cancelled. Spend 414,580 -> 414,580 (+0). Events running 30 -> 30. Unassigned volunteers 5 -> 5."
+    }
+  },
+  "update": {
+    "at_slot": 9,
+    "type": "venue_close",
+    "speaker": null,
+    "venues": [
+      "V05",
+      "V03"
+    ],
+    "new_budget": null
+  }
+}

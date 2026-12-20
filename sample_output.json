@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "now": 0,
+  "usable_budget": 500000.0,
+  "events": [
+    {
+      "id": "E1",
+      "status": "CANCELLED",
+      "slot": null,
+      "venue": null,
+      "volunteers": [],
+      "cost": 0.0
+    }
+  ],
+  "total_spend": 0.0,
+  "remaining_funds": 500000.0,
+  "unassigned_volunteers": [
+    "A1"
+  ],
+  "change_log": [],
+  "impact": null
+}

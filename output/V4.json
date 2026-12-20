@@ -1,0 +1,465 @@
+{
+  "version": 4,
+  "now": 12,
+  "usable_budget": 350000.0,
+  "events": [
+    {
+      "id": "E01",
+      "status": "CANCELLED",
+      "slot": null,
+      "venue": null,
+      "volunteers": [],
+      "cost": 0.0
+    },
+    {
+      "id": "E02",
+      "status": "COMPLETED",
+      "slot": 5,
+      "venue": "V02",
+      "volunteers": [
+        "W42",
+        "W43",
+        "W44",
+        "W45"
+      ],
+      "cost": 17620.0
+    },
+    {
+      "id": "E03",
+      "status": "COMPLETED",
+      "slot": 10,
+      "venue": "V02",
+      "volunteers": [
+        "W41",
+        "W42",
+        "W43",
+        "W44",
+        "W45"
+      ],
+      "cost": 21080.0,
+      "speaker": "S7"
+    },
+    {
+      "id": "E04",
+      "status": "SCHEDULED",
+      "slot": 15,
+      "venue": "V04",
+      "volunteers": [
+        "W31",
+        "W32",
+        "W36",
+        "W37",
+        "W38",
+        "W39"
+      ],
+      "cost": 13700.0
+    },
+    {
+      "id": "E05",
+      "status": "SCHEDULED",
+      "slot": 20,
+      "venue": "V02",
+      "volunteers": [
+        "W36",
+        "W39",
+        "W40"
+      ],
+      "cost": 17760.0
+    },
+    {
+      "id": "E06",
+      "status": "COMPLETED",
+      "slot": 1,
+      "venue": "V05",
+      "volunteers": [
+        "W37",
+        "W38",
+        "W40",
+        "W41"
+      ],
+      "cost": 16900.0
+    },
+    {
+      "id": "E07",
+      "status": "COMPLETED",
+      "slot": 6,
+      "venue": "V05",
+      "volunteers": [
+        "W25",
+        "W26",
+        "W33",
+        "W34",
+        "W35"
+      ],
+      "cost": 12480.0
+    },
+    {
+      "id": "E08",
+      "status": "COMPLETED",
+      "slot": 11,
+      "venue": "V04",
+      "volunteers": [
+        "W34",
+        "W35",
+        "W36",
+        "W37",
+        "W38",
+        "W39"
+      ],
+      "cost": 16060.0
+    },
+    {
+      "id": "E09",
+      "status": "SCHEDULED",
+      "slot": 16,
+      "venue": "V06",
+      "volunteers": [
+        "W33",
+        "W34",
+        "W35"
+      ],
+      "cost": 16100.0
+    },
+    {
+      "id": "E10",
+      "status": "CANCELLED",
+      "slot": null,
+      "venue": null,
+      "volunteers": [],
+      "cost": 0.0
+    },
+    {
+      "id": "E11",
+      "status": "COMPLETED",
+      "slot": 2,
+      "venue": "V07",
+      "volunteers": [
+        "W29",
+        "W30",
+        "W31",
+        "W32",
+        "W33"
+      ],
+      "cost": 13120.0
+    },
+    {
+      "id": "E12",
+      "status": "COMPLETED",
+      "slot": 5,
+      "venue": "V07",
+      "volunteers": [
+        "W27",
+        "W28",
+        "W29",
+        "W30",
+        "W31",
+        "W32"
+      ],
+      "cost": 16160.0
+    },
+    {
+      "id": "E13",
+      "status": "COMPLETED",
+      "slot": 12,
+      "venue": "V08",
+      "volunteers": [
+        "W22",
+        "W23",
+        "W24"
+      ],
+      "cost": 11200.0
+    },
+    {
+      "id": "E14",
+      "status": "CANCELLED",
+      "slot": null,
+      "venue": null,
+      "volunteers": [],
+      "cost": 0.0
+    },
+    {
+      "id": "E15",
+      "status": "SCHEDULED",
+      "slot": 21,
+      "venue": "V08",
+      "volunteers": [
+        "W22",
+        "W23",
+        "W24",
+        "W25",
+        "W26"
+      ],
+      "cost": 14440.0
+    },
+    {
+      "id": "E16",
+      "status": "COMPLETED",
+      "slot": 3,
+      "venue": "V09",
+      "volunteers": [
+        "W16",
+        "W17",
+        "W18",
+        "W19",
+        "W20",
+        "W21"
+      ],
+      "cost": 10880.0
+    },
+    {
+      "id": "E17",
+      "status": "COMPLETED",
+      "slot": 8,
+      "venue": "V09",
+      "volunteers": [
+        "W22",
+        "W23",
+        "W24"
+      ],
+      "cost": 12280.0
+    },
+    {
+      "id": "E18",
+      "status": "CANCELLED",
+      "slot": null,
+      "venue": null,
+      "volunteers": [],
+      "cost": 0.0
+    },
+    {
+      "id": "E19",
+      "status": "SCHEDULED",
+      "slot": 18,
+      "venue": "V10",
+      "volunteers": [
+        "W08",
+        "W09",
+        "W12",
+        "W13",
+        "W14"
+      ],
+      "cost": 9760.0,
+      "speaker": "S7"
+    },
+    {
+      "id": "E20",
+      "status": "SCHEDULED",
+      "slot": 22,
+      "venue": "V10",
+      "volunteers": [
+        "W16",
+        "W17",
+        "W18",
+        "W19",
+        "W20",
+        "W21"
+      ],
+      "cost": 12460.0
+    },
+    {
+      "id": "E21",
+      "status": "COMPLETED",
+      "slot": 4,
+      "venue": "V10",
+      "volunteers": [
+        "W15",
+        "W16",
+        "W17"
+      ],
+      "cost": 13000.0
+    },
+    {
+      "id": "E22",
+      "status": "COMPLETED",
+      "slot": 9,
+      "venue": "V10",
+      "volunteers": [
+        "W07",
+        "W08",
+        "W09",
+        "W11"
+      ],
+      "cost": 8900.0
+    },
+    {
+      "id": "E23",
+      "status": "SCHEDULED",
+      "slot": 16,
+      "venue": "V10",
+      "volunteers": [
+        "W10",
+        "W11",
+        "W12",
+        "W13",
+        "W14"
+      ],
+      "cost": 11320.0
+    },
+    {
+      "id": "E24",
+      "status": "SCHEDULED",
+      "slot": 19,
+      "venue": "V10",
+      "volunteers": [
+        "W10",
+        "W11",
+        "W12",
+        "W13",
+        "W14",
+        "W15"
+      ],
+      "cost": 14140.0
+    },
+    {
+      "id": "E25",
+      "status": "COMPLETED",
+      "slot": 0,
+      "venue": "V05",
+      "volunteers": [
+        "W08",
+        "W09",
+        "W10"
+      ],
+      "cost": 13400.0
+    },
+    {
+      "id": "E26",
+      "status": "COMPLETED",
+      "slot": 0,
+      "venue": "V07",
+      "volunteers": [
+        "W04",
+        "W05",
+        "W06",
+        "W07"
+      ],
+      "cost": 12220.0
+    },
+    {
+      "id": "E27",
+      "status": "CANCELLED",
+      "slot": null,
+      "venue": null,
+      "volunteers": [],
+      "cost": 0.0
+    },
+    {
+      "id": "E28",
+      "status": "COMPLETED",
+      "slot": 8,
+      "venue": "V03",
+      "volunteers": [
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06"
+      ],
+      "cost": 15500.0
+    },
+    {
+      "id": "E29",
+      "status": "COMPLETED",
+      "slot": 0,
+      "venue": "V06",
+      "volunteers": [
+        "W01",
+        "W02",
+        "W03"
+      ],
+      "cost": 14200.0
+    },
+    {
+      "id": "E30",
+      "status": "COMPLETED",
+      "slot": 5,
+      "venue": "V08",
+      "volunteers": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "cost": 13500.0
+    }
+  ],
+  "total_spend": 348180.0,
+  "remaining_funds": 1820.0,
+  "unassigned_volunteers": [
+    "W01",
+    "W02",
+    "W03",
+    "W04",
+    "W05",
+    "W06",
+    "W07",
+    "W27",
+    "W28",
+    "W29",
+    "W30",
+    "W41",
+    "W42",
+    "W43",
+    "W44",
+    "W45",
+    "W46",
+    "W47",
+    "W48",
+    "W49",
+    "W50"
+  ],
+  "change_log": [
+    {
+      "event": "E01",
+      "action": "CANCELLED",
+      "reason_code": "BUDGET_LIMIT",
+      "reason": "dropped to fit the budget; lower priority and higher cost than events kept: cheapest option would cost 18,300 (priority 1)",
+      "cost_delta": -18300.0
+    },
+    {
+      "event": "E10",
+      "action": "CANCELLED",
+      "reason_code": "BUDGET_LIMIT",
+      "reason": "dropped to fit the budget; lower priority and higher cost than events kept: cheapest option would cost 10,840 (priority 4)",
+      "cost_delta": -10840.0
+    },
+    {
+      "event": "E14",
+      "action": "CANCELLED",
+      "reason_code": "BUDGET_LIMIT",
+      "reason": "dropped to fit the budget; lower priority and higher cost than events kept: cheapest option would cost 11,700 (priority 4)",
+      "cost_delta": -11700.0
+    },
+    {
+      "event": "E18",
+      "action": "CANCELLED",
+      "reason_code": "BUDGET_LIMIT",
+      "reason": "dropped to fit the budget; lower priority and higher cost than events kept: cheapest option would cost 12,720 (priority 4)",
+      "cost_delta": -12720.0
+    },
+    {
+      "event": "E27",
+      "action": "CANCELLED",
+      "reason_code": "BUDGET_LIMIT",
+      "reason": "dropped to fit the budget; lower priority and higher cost than events kept: cheapest option would cost 14,440 (priority 3)",
+      "cost_delta": -14440.0
+    }
+  ],
+  "impact": {
+    "update": "Budget cut",
+    "moved": 0,
+    "cancelled": 5,
+    "reinstated": 0,
+    "restaffed": 0,
+    "spend_before": 416180.0,
+    "spend_after": 348180.0,
+    "spend_change": -68000.0,
+    "events_running_before": 30,
+    "events_running_after": 25,
+    "unassigned_before": 9,
+    "unassigned_after": 21,
+    "volunteers_never_used": 5,
+    "summary": "Budget cut: 0 moved, 5 cancelled. Spend 416,180 -> 348,180 (-68,000). Events running 30 -> 25. Unassigned volunteers 9 -> 21."
+  }
+}
